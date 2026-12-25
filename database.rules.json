@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        "$id": {
+          ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.child('uid').val() === auth.uid && !newData.exists()))",
+          ".validate": "newData.hasChildren(['uid','name','text','time']) && newData.child('name').val().length <= 20 && newData.child('text').val().length <= 300"
+        }
+      }
+    },
+    "feedback": {
+      "$id": { ".write": "auth != null && !data.exists()" }
+    }
+  }
+}

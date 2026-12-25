@@ -1,0 +1,35 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #eef1f7; color: #1f2933; min-height: 100vh; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 24px; background: #3949ab; color: #fff; }
+header h1 { font-size: 1.3rem; }
+nav { display: flex; gap: 10px; align-items: center; }
+.mode { font-size: .8rem; opacity: .85; }
+button, .btn { border: 0; border-radius: 6px; padding: 9px 16px; background: #5c6bc0; color: #fff; cursor: pointer; font-size: .95rem; text-decoration: none; }
+button:hover, .btn:hover { background: #283593; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #c5cbd8; border-radius: 6px; font: inherit; }
+.hidden { display: none !important; }
+.error { color: #c62828; margin-top: 8px; }
+.card { max-width: 380px; margin: 80px auto; padding: 28px; background: #fff; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,.1); text-align: center; }
+.card form { display: flex; gap: 8px; margin-top: 16px; }
+main { display: flex; gap: 16px; max-width: 900px; margin: 24px auto; padding: 0 12px; height: calc(100vh - 130px); }
+aside, .panel { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+aside { width: 190px; display: flex; flex-direction: column; gap: 8px; }
+aside .room { background: #e8eaf6; color: #283593; text-align: left; }
+aside .room.active { background: #3949ab; color: #fff; }
+#me { margin-top: auto; font-size: .85rem; }
+.panel { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#messages { flex: 1; overflow-y: auto; list-style: none; padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+#messages li { max-width: 75%; align-self: flex-start; background: #f1f3f8; padding: 8px 12px; border-radius: 12px; overflow-wrap: anywhere; }
+#messages li.own { align-self: flex-end; background: #dcedc8; }
+#messages small { display: block; color: #6b7280; font-size: .72rem; }
+#messages .del { background: none; color: #c62828; padding: 0 0 0 8px; font-size: .72rem; }
+#messageForm { display: flex; gap: 8px; }
+dialog { margin: auto; border: 0; border-radius: 12px; padding: 22px; width: min(360px, 92vw); }
+dialog form { display: flex; flex-direction: column; gap: 10px; }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+@media (max-width: 600px) {
+  main { flex-direction: column; height: auto; }
+  aside { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  #me { margin-top: 0; width: 100%; }
+  .panel { height: 65vh; }
+}

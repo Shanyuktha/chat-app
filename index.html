@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Chat App (Firebase)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>💬 Real-Time Chat</h1>
+    <nav>
+      <span id="mode" class="mode"></span>
+      <button id="feedbackBtn">Feedback</button>
+      <a class="btn" href="documentation.html">Documentation</a>
+    </nav>
+  </header>
+
+  <!-- Login screen -->
+  <section id="login" class="card">
+    <h2>Join the chat</h2>
+    <form id="loginForm">
+      <input id="username" placeholder="Enter your name" maxlength="20" autocomplete="off">
+      <button type="submit">Join</button>
+    </form>
+    <p id="loginError" class="error"></p>
+  </section>
+
+  <!-- Chat screen -->
+  <main id="chat" class="hidden">
+    <aside>
+      <h3>Rooms</h3>
+      <button class="room active" data-room="general"># General</button>
+      <button class="room" data-room="project"># Project</button>
+      <button class="room" data-room="fun"># Fun</button>
+      <p id="me"></p>
+      <button id="leaveBtn">Leave</button>
+    </aside>
+    <div class="panel">
+      <h2 id="roomTitle"># General</h2>
+      <ul id="messages"></ul>
+      <p id="chatError" class="error"></p>
+      <form id="messageForm">
+        <input id="messageInput" placeholder="Type a message..." maxlength="300" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Feedback popup -->
+  <dialog id="feedbackDialog">
+    <form id="feedbackForm">
+      <h2>User Feedback</h2>
+      <label>Rating
+        <select id="rating">
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Average</option>
+          <option value="2">2 - Poor</option>
+          <option value="1">1 - Very poor</option>
+        </select>
+      </label>
+      <textarea id="comment" rows="3" maxlength="300" placeholder="Your comment"></textarea>
+      <p id="feedbackStatus"></p>
+      <button type="submit">Submit</button>
+      <button type="button" id="closeFeedback">Close</button>
+    </form>
+  </dialog>
+
+  <!-- Firebase SDK (compat version) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
